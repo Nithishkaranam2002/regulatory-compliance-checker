@@ -1,0 +1,74 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Results and cache
+results/
+.cache/
+
+# Large model files (use Git LFS or host separately)
+models/bert-base-uncased/model.safetensors
+models/bert-base-uncased/checkpoint-*/model.safetensors
+models/bert-base-uncased/checkpoint-*/optimizer.pt
+models/bert-base-uncased/checkpoint-*/scheduler.pt
+
+models/nlpaueb_legal-bert-base-uncased/model.safetensors
+models/nlpaueb_legal-bert-base-uncased/checkpoint-*/model.safetensors
+models/nlpaueb_legal-bert-base-uncased/checkpoint-*/optimizer.pt
+models/nlpaueb_legal-bert-base-uncased/checkpoint-*/scheduler.pt
+
+models/roberta-base/model.safetensors
+models/roberta-base/checkpoint-*/model.safetensors
+models/roberta-base/checkpoint-*/optimizer.pt
+models/roberta-base/checkpoint-*/scheduler.pt
+
+# Data files (large CSVs)
+data/ledgar_clauses.csv
+data/cuad_sample.json
+
+# Environment variables
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db
