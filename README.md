@@ -122,3 +122,63 @@ Devlin, J., et al. "BERT: Pre-training of Deep Bidirectional Transformers for La
 Liu, Y., et al. "RoBERTa: A Robustly Optimized BERT Pretraining Approach."
 Nikolakopoulos, A., et al. “Legal-BERT: The Muppets Straight Out of Law School.”
 HuggingFace Transformers documentation
+
+
+How to Run This Project
+The instructions below assume you are in the root folder of the project:
+regulatory-compliance-checker/
+1. Create and activate a virtual environment
+Using uv (recommended):
+uv venv
+source .venv/bin/activate      # macOS / Linux
+# .venv\Scripts\activate       # Windows (PowerShell)
+Or with plain Python:
+python -m venv .venv
+source .venv/bin/activate      # macOS / Linux
+# .venv\Scripts\activate       # Windows (PowerShell)
+2. Install dependencies
+uv pip install -r requirements.txt
+# or
+pip install -r requirements.txt
+This installs all libraries required for preprocessing, training, evaluation, and prediction.
+3. Prepare the dataset
+This step downloads the LEDGAR dataset (LexGLUE) and creates a processed CSV file:
+python main.py --mode prep
+After this command, you should see:
+data/ledgar_clauses.csv
+4. Train the models
+This command fine-tunes the three transformer models (BERT, RoBERTa, Legal-BERT) on the training split and evaluates them on the validation split:
+python main.py --mode train
+After training, you should see:
+Model checkpoints in models/
+Metrics and predictions in results/
+Confusion matrices in results/confusion_matrix_*.png
+5. Evaluate the trained models
+To print a summary of the metrics (accuracy, precision, recall, F1, ROC–AUC) for all models:
+python main.py --mode eval
+# or equivalently:
+python src/evaluate.py
+This reads the metrics_*.json files in results/ and prints a concise report.
+6. (Optional) Fix and finalize ROC–AUC values
+If ROC–AUC was initially stored as NaN, run:
+python fix_roc.py
+python src/evaluate.py
+This fills in valid multi-class ROC–AUC values and reprints the metrics.
+7. Generate comparison plots and tables
+To create an aggregated comparison of all models:
+python generate_comparison.py
+This produces:
+results/metrics.json
+results/comparison_table.csv
+results/metrics_comparison.png
+8. Run inference on a new clause (prediction)
+To classify a new legal clause using the best model (Legal-BERT):
+python main.py --mode predict --text "This agreement shall remain valid..."
+The output includes:
+the input text
+predicted label ID
+predicted label name
+probability distribution over classes
+model used for prediction
+
+
