@@ -41,8 +41,7 @@ env/
 .ipynb_checkpoints/
 *.ipynb
 
-# Results and cache
-results/
+# Cache
 .cache/
 
 # Large model files (use Git LFS or host separately)
